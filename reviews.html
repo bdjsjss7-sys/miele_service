@@ -466,16 +466,8 @@
 
     <div class="reviews-stats">
       <div class="reviews-stat">
-        <div class="reviews-stat__value">4.9</div>
-        <div class="reviews-stat__label">Средняя оценка</div>
-      </div>
-      <div class="reviews-stat">
-        <div class="reviews-stat__value">52</div>
+        <div class="reviews-stat__value" id="review-count">52</div>
         <div class="reviews-stat__label">Опубликовано на сайте</div>
-      </div>
-      <div class="reviews-stat">
-        <div class="reviews-stat__value">6</div>
-        <div class="reviews-stat__label">Брендов техники</div>
       </div>
     </div>
 
@@ -627,11 +619,7 @@
 </footer>
 
 <script>
-/* ============================================================
-   УМНЫЙ ГЕНЕРАТОР УНИКАЛЬНЫХ ОТЗЫВОВ
-   ============================================================ */
-
-// 1. БАЗА РЕАЛЬНЫХ 3 И 4 ЗВЕЗД (Они всегда идут первыми)
+// Подборка, опубликованная в исходной версии сайта.
 const REVIEWS = {
   fresh: {
     label: 'Свежие отзывы',
@@ -730,6 +718,9 @@ const REVIEWS = {
 
   if (!tabsWrap || !gridWrap) return;
 
+  const reviewCount = document.getElementById('review-count');
+  if (reviewCount) reviewCount.textContent = Object.values(REVIEWS).reduce((sum, group) => sum + group.items.length, 0);
+
   const INITIAL = 6;
   const STEP = 6;
   let currentCat = 'fresh';
@@ -739,7 +730,7 @@ const REVIEWS = {
     tabsWrap.innerHTML = Object.keys(REVIEWS).map((key) => {
       const cat = REVIEWS[key];
       const isActive = key === currentCat ? ' is-active' : '';
-      return `<button type="button" class="reviews-tab${isActive}" data-cat="${key}">${cat.label}<span class="reviews-tab__count">${cat.items.length}</span></button>`;
+      return `<button type="button" class="reviews-tab${isActive}" data-cat="${key}" aria-pressed="${key === currentCat}">${cat.label}<span class="reviews-tab__count">${cat.items.length}</span></button>`;
     }).join('');
   }
 
