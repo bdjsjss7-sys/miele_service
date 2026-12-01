@@ -283,16 +283,18 @@
       const service = matrix.getService(state.type, state.brand);
       const categoryRates = tariffs?.categories[state.type];
       const estimate = categoryRates?.symptoms[state.symptom];
+      const needsDiagnosis = Boolean(state.symptom && categoryRates && Object.hasOwn(categoryRates.symptoms, state.symptom) && !estimate);
       const needsConfirmation = state.brand && service.status !== 'listed';
       if (rate && rateLabel && tariffs) {
         const amount = estimate?.start ?? categoryRates?.minimum ?? tariffs.minimum;
-        rate.textContent = needsConfirmation ? 'Уточнить обслуживание' : `от ${amount} ${tariffs.currency}`;
-        rateLabel.textContent = needsConfirmation ? 'Поддержка модели' : estimate ? 'Предварительный ориентир' : 'Минимальная стартовая цена работ';
+        rate.textContent = needsConfirmation ? 'Уточнить обслуживание' : needsDiagnosis ? 'После диагностики' : `от ${amount} ${tariffs.currency}`;
+        rateLabel.textContent = needsConfirmation ? 'Поддержка модели' : needsDiagnosis ? 'Стоимость работ' : estimate ? 'Предварительный ориентир' : 'Минимальная стартовая цена работ';
       }
       note.textContent = needsConfirmation
         ? 'Инженер уточнит, можно ли взять эту модель в работу.'
         : estimate
           ? `Один из возможных вариантов — ${estimate.label.toLowerCase()}. Итог после диагностики. Комплектующие отдельно.`
+          : needsDiagnosis ? 'По этому признаку нельзя обоснованно выбрать конкретную работу. Общие тарифы доступны в прайсе; смету согласуем после диагностики.'
           : 'Выберите технику и симптом для предварительной оценки. Комплектующие отдельно.';
       const selection = Object.keys(pickers).map(entryLabel).filter(Boolean);
       result.hidden = !selection.length;

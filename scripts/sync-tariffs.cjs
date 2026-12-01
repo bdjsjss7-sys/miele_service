@@ -15,12 +15,12 @@ const summary = Object.fromEntries(Object.entries(config.categories).map(([id, g
   const works = new Map(group.works.map(work => [work.id, work]));
   if (!categories[id] || !works.size || works.size !== group.works.length
       || group.works.some(work => !work.label || !levels.has(work.start))
-      || Object.values(group.symptoms).some(key => !works.has(key))) {
+      || Object.values(group.symptoms).some(key => key !== null && !works.has(key))) {
     throw new Error('Invalid tariff group ' + id);
   }
   return [id, {
     minimum: Math.min(...group.works.map(work => work.start)),
-    symptoms: Object.fromEntries(Object.entries(group.symptoms).map(([name, key]) => [name, works.get(key)])),
+    symptoms: Object.fromEntries(Object.entries(group.symptoms).map(([name, key]) => [name, key === null ? null : works.get(key)])),
   }];
 }));
 if (Object.keys(summary).length !== Object.keys(categories).length || config.currency !== 'BYN') throw new Error('Incomplete tariff catalogue');
@@ -109,7 +109,7 @@ ${table(id)}
   }
   if (name === 'index.html') {
     html = html.replace(/<script src="\/js\/tariffs\.js\?v=\d+"><\/script>\s*/, '');
-    html = html.replace(/<script[^>]+src="\/?js\/script\.js[^"]*"[^>]*>/, token => '<script src="/js/tariffs.js?v=1"></script>\n' + token);
+    html = html.replace(/<script[^>]+src="\/?js\/script\.js[^"]*"[^>]*>/, token => '<script src="/js/tariffs.js?v=2"></script>\n' + token);
     html = html.replace(/(<p class="calc__result-value" id="calcValue" role="status">)[^<]*/, (_, lead) => lead + format(minimum));
     html = html.replace(/<p class="calc__result-label">[^<]*<\/p>/, '<p class="calc__result-label" id="calcRateLabel">Минимальная стартовая цена работ</p>');
     html = html.replace(/<p class="calc__result-note">[^<]*<\/p>/, `<p class="calc__result-note">Выберите технику и симптом для предварительной оценки. Комплектующие отдельно.</p><a class="tariff-link" href="${prices}#tariffs">Все стартовые тарифы</a>`);
@@ -121,7 +121,7 @@ ${table(id)}
     });
   }
   if (name === 'faq.html') html = html.replace(/(<h2 class="section__title">Сколько стоит ремонт\?<\/h2><p>).*?(<a href="\/prices.html">)/, (_, start, end) => start + `Начальные тарифы по видам работ — ${format(minimum)}. ${escape(config.disclaimer)} ` + end);
-  html = html.replace(/(js\/script\.js)(?:\?v=\d+)?/g, '$1?v=18').replace(/(js\/service-matrix\.js)(?:\?v=\d+)?/g, '$1?v=3').replace(/(css\/styles\.css)(?:\?v=\d+)?/g, '$1?v=18').replace(/(css\/polish\.css)(?:\?v=\d+)?/g, '$1?v=2');
-  html = syncPriceCopy(html, id, config, id ? summary[id].minimum : related ? Math.min(...[...related].map(key => summary[key].minimum)) : minimum);
+  html = html.replace(/(js\/script\.js)(?:\?v=\d+)?/g, '$1?v=19').replace(/(js\/service-matrix\.js)(?:\?v=\d+)?/g, '$1?v=3').replace(/(css\/styles\.css)(?:\?v=\d+)?/g, '$1?v=19').replace(/(css\/polish\.css)(?:\?v=\d+)?/g, '$1?v=2');
+  html = syncPriceCopy(html, id, config, id ? summary[id].minimum : related ? Math.min(...[...related].map(key => summary[key].minimum)) : minimum, direct);
   if (html !== read(name)) write(name, html);
 }
