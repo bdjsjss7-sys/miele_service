@@ -11,7 +11,18 @@ const esc = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', 
 function logo(brand, className = '') {
   const source = ['svg', 'webp'].map(extension => `/assets/brands/${brand}.${extension}`)
     .find(url => existsSync(join(root, url.slice(1))));
-  return source ? `<img${className ? ` class="${className}"` : ''} src="${source}" alt="" width="90" height="22" loading="lazy">` : '';
+  return source ? `<img${className ? ` class="${className}"` : ''} src="${source}" alt="${esc(brands[brand].label)}" width="118" height="42" loading="lazy">` : '';
+}
+
+const headings = {
+  coffee: 'Ремонт кофемашин популярных марок', dish: 'Производители посудомоечных машин',
+  wash: 'Ремонтируем стиральные машины разных производителей', dryer: 'Производители сушильных машин',
+  oven: 'Ремонт духовок разных марок', induction: 'Производители индукционных панелей',
+  vacuum: 'Производители пылесосов', ironing: 'Марки гладильных систем', microwave: 'Производители микроволновых печей',
+  hood: 'С какими вытяжками работаем', board: 'Производители техники для ремонта модулей',
+};
+function identity(id) {
+  return logo(id, 'brand-overview-logo') || `<span class="brand-wordmark">${esc(brands[id].label)}</span>`;
 }
 
 for (const [id, category] of Object.entries(categories)) {
@@ -19,7 +30,7 @@ for (const [id, category] of Object.entries(categories)) {
   const html = readFileSync(file, 'utf8');
   const relevant = category.brands.map(brand => {
     const url = category.services[brand];
-    const label = `${logo(brand)}${esc(brands[brand].label)}`;
+    const label = identity(brand);
     return url && url !== category.url ? `<a href="${esc(url)}">${label}</a>` : `<span>${label}</span>`;
   }).join('');
   const candidates = Object.values(pending[id] || {}).map(esc);
@@ -28,7 +39,7 @@ for (const [id, category] of Object.entries(categories)) {
 <p>${candidates.join(', ')}.</p><p>Назовите модель и опишите неисправность, чтобы уточнить возможность ремонта.</p></details>` : '';
   const content = `<!-- start:service-matrix -->
 <section class="section section--no-top" id="service-brands"><div class="container">
-<h2 class="section__title">Марки для этой категории</h2>
+<h2 class="section__title">${headings[id]}</h2>
 <div class="service-matrix-brands">${relevant}</div>${requests}
 <p>Для проверки применимости назовите полный индекс модели. <a href="/#calculator">Подготовить обращение</a> · <a href="/repair-guides.html">Найти симптом</a></p>
 </div></section>
@@ -45,11 +56,14 @@ const brandCards = Object.entries(brands).map(([id, brand]) => {
     return service.status === 'listed' ? [{ label: category.label, url: service.url, dedicated: service.url !== category.url }] : [];
   }).sort((a, b) => Number(b.dedicated) - Number(a.dedicated));
   if (!services.length) return '';
-  const shownServices = brand.url ? services.slice(0, 3) : services;
-  const links = shownServices.map(({ label, url }) => `<li><a href="${esc(url)}">${esc(label)}</a></li>`).join('');
-  const label = esc(brand.label);
-  const identity = brand.url ? `<a href="${esc(brand.url)}">${label}</a>` : label;
-  return `<li class="brand-overview-card"><div class="brand-overview-identity">${logo(id, 'brand-overview-logo')}<h3>${identity}</h3></div><ul class="brand-overview-services">${links}</ul></li>`;
+  const links = services.map(({ label, url }) => `<li><a href="${esc(url)}">${esc(label)}</a></li>`);
+  const first = `<ul class="brand-overview-services">${links.slice(0, 3).join('')}</ul>`;
+  const more = links.length > 3
+    ? `<details class="brand-overview-more"><summary>Ещё ${links.length - 3}</summary><ul class="brand-overview-services">${links.slice(3).join('')}</ul></details>`
+    : '';
+  const label = identity(id);
+  const target = brand.url ? `<a href="${esc(brand.url)}">${label}</a>` : label;
+  return `<li class="brand-overview-card"><h3 class="brand-overview-identity">${target}</h3><div class="brand-overview-body">${first}${more}</div></li>`;
 }).join('\n');
 
 const homeBlock = `<!-- start:home-service-matrix -->
@@ -70,3 +84,18 @@ const priorHomeBlock = /<section\b[^>]*\baria-labelledby="brand-directions-title
 const homeAnchor = homeMarker.test(home) ? homeMarker : priorHomeBlock;
 if (!homeAnchor.test(home)) throw new Error('Missing manufacturer overview in index.html');
 writeFileSync(homeFile, home.replace(homeAnchor, () => homeBlock));
+
+
+const serviceFile = join(root, 'services.html');
+const servicePage = readFileSync(serviceFile, 'utf8');
+const serviceMarker = /<!-- start:service-brand-index -->[\s\S]*?<!-- end:service-brand-index -->|<!-- =+ БРЕНДЫ =+ -->[\s\S]*?(?=<!-- =+ ПОПУЛЯРНЫЕ)/;
+const serviceBlock = `<!-- start:service-brand-index -->
+<section class="section section--alt"><div class="container">
+<h2 class="section__title">Ремонт по производителям</h2>
+<p class="section__lead">Выберите категорию техники для своей марки.</p>
+<ul class="brand-overview-grid">${brandCards}</ul>
+</div></section>
+<!-- end:service-brand-index -->
+`;
+if (!serviceMarker.test(servicePage)) throw new Error('Missing manufacturer section in services.html');
+writeFileSync(serviceFile, servicePage.replace(serviceMarker, () => serviceBlock));

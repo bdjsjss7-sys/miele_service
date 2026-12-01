@@ -253,10 +253,9 @@
     const result = calculator.querySelector('#calcSelection');
     const note = calculator.querySelector('.calc__result-note');
     const state = { type: '', brand: '', symptom: null };
-    const separateSymptoms = {
-      hood: ['Слабая тяга', 'Шум или вибрация', 'Не работает мотор или подсветка', 'Не реагируют кнопки'],
-      board: ['Не включается после сбоя питания', 'Не реагирует на управление', 'Видна ошибка электроники'],
-    };
+    const tariffs = window.KLARWERK_TARIFFS;
+    const rate = document.getElementById('calcValue');
+    const rateLabel = document.getElementById('calcRateLabel');
     if (!controls || !result) return;
 
     const pickers = Object.fromEntries([...controls.querySelectorAll('[data-picker]')].map(picker => [picker.dataset.picker, picker]));
@@ -282,9 +281,19 @@
 
     function updateSummary() {
       const service = matrix.getService(state.type, state.brand);
-      note.textContent = state.brand && service.status !== 'listed'
-        ? 'Возможность обслуживания этой марки уточнит инженер. Итоговая смета — после диагностики.'
-        : 'Окончательная смета — после диагностики. Комплектующие учитываются отдельно.';
+      const categoryRates = tariffs?.categories[state.type];
+      const estimate = categoryRates?.symptoms[state.symptom];
+      const needsConfirmation = state.brand && service.status !== 'listed';
+      if (rate && rateLabel && tariffs) {
+        const amount = estimate?.start ?? categoryRates?.minimum ?? tariffs.minimum;
+        rate.textContent = needsConfirmation ? 'Уточнить обслуживание' : `от ${amount} ${tariffs.currency}`;
+        rateLabel.textContent = needsConfirmation ? 'Поддержка модели' : estimate ? 'Предварительный ориентир' : 'Минимальная стартовая цена работ';
+      }
+      note.textContent = needsConfirmation
+        ? 'Инженер уточнит, можно ли взять эту модель в работу.'
+        : estimate
+          ? `Один из возможных вариантов — ${estimate.label.toLowerCase()}. Итог после диагностики. Комплектующие отдельно.`
+          : 'Выберите технику и симптом для предварительной оценки. Комплектующие отдельно.';
       const selection = Object.keys(pickers).map(entryLabel).filter(Boolean);
       result.hidden = !selection.length;
       result.textContent = selection.join(' · ');
@@ -343,8 +352,7 @@
         { entries: listed },
         { label: 'Обслуживание уточняется', entries: state.type ? [...pending, ['other', 'Другая марка']] : [] },
       ]);
-      const symptomKey = state.type === 'microwave' ? 'micro' : state.type === 'ironing' ? 'iron' : state.type;
-      const symptoms = BREAKDOWNS[symptomKey]?.map(item => item.title) || separateSymptoms[symptomKey] || [];
+      const symptoms = Object.keys(tariffs?.categories[state.type]?.symptoms || {});
       renderPicker('symptom', [
         { entries: state.type ? [...symptoms.map(title => [title, title]), ['', 'Опишу в заявке']] : [] },
       ]);
@@ -688,6 +696,18 @@
   /* ==========================================================
      ИНИЦИАЛИЗАЦИЯ
      ========================================================== */
+  function initTariffLinks() {
+    if (!document.querySelector('.tariff-categories')) return;
+    function openTariffFromHash() {
+      const section = document.getElementById(location.hash.slice(1));
+      if (!section?.matches('details.tariff-category')) return;
+      section.open = true;
+      requestAnimationFrame(() => section.scrollIntoView({ block: 'start' }));
+    }
+    openTariffFromHash();
+    window.addEventListener('hashchange', openTariffFromHash);
+  }
+
   function init() {
     removeLegacyStorage();
     initConversionTracking();
@@ -698,6 +718,7 @@
     initCounters();
     initSmoothScroll();
     initCalculator();
+    initTariffLinks();
     initBreakdowns();
     initReviews();
     initReveal();

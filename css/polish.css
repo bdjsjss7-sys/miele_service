@@ -236,3 +236,54 @@
   outline: 2px solid var(--brass-2);
   outline-offset: 3px;
 }
+
+.tariff-categories { display: grid; gap: .75rem; }
+.tariff-category {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding-inline: clamp(12px, 3vw, 26px);
+  scroll-margin-top: 85px;
+}
+.tariff-category summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 10px;
+  gap: .75rem;
+  align-items: center;
+  cursor: pointer;
+  min-height: 58px;
+  list-style: none;
+  padding-block: 8px;
+}
+.tariff-category summary::-webkit-details-marker { display: none; }
+.tariff-category summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid var(--brass-2);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.tariff-category[open] summary::after { transform: rotate(225deg); }
+.tariff-category summary strong, .tariff-table td { color: var(--brass-2); white-space: nowrap; }
+.tariff-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text);
+  margin: 0 0 .75rem;
+  text-align: left;
+}
+.tariff-table th, .tariff-table td {
+  border-bottom: 1px solid var(--border);
+  padding: clamp(8px, 2vw, 14px);
+}
+.tariff-table thead th { background: var(--surface-2); color: var(--text-2); }
+.tariff-table th[scope="row"] { font-weight: 400; overflow-wrap: anywhere; }
+.tariff-table td, .tariff-table thead th:last-child { text-align: right; }
+.tariff-note { color: var(--text-2); font-size: .9rem; max-width: 76ch; }
+.tariff-link { color: var(--brass-2); text-decoration: underline; text-underline-offset: .22em; display: inline-block; margin: .55rem 0 1rem; position: relative; }
+.tariff-brand-links { display: flex; flex-wrap: wrap; gap: 6px 15px; list-style: none; }
+.tariff-category summary:focus-visible, .tariff-link:focus-visible, .brand-overview-card :is(a, summary):focus-visible {
+  outline: 2px solid var(--brass-2);
+  outline-offset: 3px;
+}
