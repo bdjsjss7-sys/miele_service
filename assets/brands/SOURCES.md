@@ -6,3 +6,7 @@
 
 Знаки идентифицируют оборудование. Права на товарные знаки принадлежат правообладателям.
 - AEG — [Home Assistant Brands, закреплённая версия](https://github.com/home-assistant/brands/tree/2c4ef0122aa01609b6eb77953ca580cda1dd087b), путь `core_integrations/aeg/logo@2x.png`. Сохранены цвета и пропорции, удалены прозрачные поля, WebP без потерь.
+
+## Expanded logo assets
+- SVG: De’Longhi, Saeco, Krups, Melitta, Nivona, Gaggia, Polaris, Electrolux — reused from `bdjsjss7-sys/kodera`, `public/brands/`.
+- PNG: LG, Samsung, Xiaomi, Panasonic, eufy (`core_brands`); Ecovacs, Roborock, Whirlpool (`core_integrations`); Candy, Haier, Dreame Vacuum (`custom_integrations`) — Home Assistant Brands, commit `2c4ef0122aa01609b6eb77953ca580cda1dd087b`, `logo@2x.png`. Third-party assets; official provenance and visual appearance not independently verified for each.
