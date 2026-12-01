@@ -285,6 +285,7 @@
       const estimate = categoryRates?.symptoms[state.symptom];
       const needsDiagnosis = Boolean(state.symptom && categoryRates && Object.hasOwn(categoryRates.symptoms, state.symptom) && !estimate);
       const needsConfirmation = state.brand && service.status !== 'listed';
+      const modelCheck = Boolean(service.modelCheck);
       if (rate && rateLabel && tariffs) {
         const amount = estimate?.start ?? categoryRates?.minimum ?? tariffs.minimum;
         rate.textContent = needsConfirmation ? 'Уточнить обслуживание' : needsDiagnosis ? 'После диагностики' : `от ${amount} ${tariffs.currency}`;
@@ -296,6 +297,7 @@
           ? `Один из возможных вариантов — ${estimate.label.toLowerCase()}. Итог после диагностики. Комплектующие отдельно.`
           : needsDiagnosis ? 'По этому признаку нельзя обоснованно выбрать конкретную работу. Общие тарифы доступны в прайсе; смету согласуем после диагностики.'
           : 'Выберите технику и симптом для предварительной оценки. Комплектующие отдельно.';
+      if (modelCheck && !needsConfirmation) note.textContent += ' Возможность ремонта этой модели уточним при обращении.';
       const selection = Object.keys(pickers).map(entryLabel).filter(Boolean);
       result.hidden = !selection.length;
       result.textContent = selection.join(' · ');
@@ -348,7 +350,7 @@
 
     function render() {
       renderPicker('type', [{ entries: Object.entries(matrix.categories).map(([id, category]) => [id, category.label]) }]);
-      const listed = (matrix.categories[state.type]?.brands || []).map(id => [id, matrix.brands[id].label]);
+      const listed = (matrix.categories[state.type]?.brands || []).map(id => [id, matrix.brands[id].label]).sort((a,b)=>a[1].localeCompare(b[1], 'ru'));
       const pending = state.type ? Object.entries(matrix.pending[state.type] || {}) : [];
       renderPicker('brand', [
         { entries: listed },

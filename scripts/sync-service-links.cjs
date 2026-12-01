@@ -31,7 +31,7 @@ for (const [id, category] of Object.entries(categories)) {
   const relevant = category.brands.map(brand => {
     const url = category.services[brand];
     const label = identity(brand);
-    return url && url !== category.url ? `<a href="${esc(url)}">${label}</a>` : `<span>${label}</span>`;
+    return url && url !== category.url ? `<a href="${esc(url)}">${label}</a>` : `<a href="/#calculator" aria-label="${esc(brands[brand].label)} — уточнить ремонт по модели">${label}</a>`;
   }).join('');
   const candidates = Object.values(pending[id] || {}).map(esc);
   const requests = candidates.length ? `
@@ -41,7 +41,7 @@ for (const [id, category] of Object.entries(categories)) {
 <section class="section section--no-top" id="service-brands"><div class="container">
 <h2 class="section__title">${headings[id]}</h2>
 <div class="service-matrix-brands">${relevant}</div>${requests}
-<p>Для проверки применимости назовите полный индекс модели. <a href="/#calculator">Подготовить обращение</a> · <a href="/repair-guides.html">Найти симптом</a></p>
+<p>Принимаем обращения по перечисленным маркам. Возможность ремонта конкретной модели и наличие деталей уточняем до начала работ. <a href="/#calculator">Подготовить обращение</a> · <a href="/repair-guides.html">Найти симптом</a></p>
 </div></section>
 <!-- end:service-matrix -->`;
   const marker = /<!-- start:service-matrix -->[\s\S]*?<!-- end:service-matrix -->/;
@@ -69,7 +69,7 @@ const brandCards = Object.entries(brands).map(([id, brand]) => {
 const homeBlock = `<!-- start:home-service-matrix -->
 <section class="section home-brand-overview" aria-labelledby="brand-directions-title"><div class="container">
 <div class="section__head"><h2 class="section__title" id="brand-directions-title">Ремонт по производителям</h2>
-<p class="section__lead">Выберите нужную услугу для своей марки. Если марки нет в списке, уточните ремонт по модели.</p></div>
+<p class="section__lead">Выберите марку и вид техники. Возможность ремонта конкретной модели и наличие комплектующих уточняем при обращении.</p></div>
 <ul class="brand-overview-grid">${brandCards}</ul>
 </div></section>
 <section class="section section--no-top home-guide-link" aria-labelledby="home-guide-title"><div class="container">
@@ -92,7 +92,7 @@ const serviceMarker = /<!-- start:service-brand-index -->[\s\S]*?<!-- end:servic
 const serviceBlock = `<!-- start:service-brand-index -->
 <section class="section section--alt"><div class="container">
 <h2 class="section__title">Ремонт по производителям</h2>
-<p class="section__lead">Выберите категорию техники для своей марки.</p>
+<p class="section__lead">Выберите категорию техники для своей марки. Возможность ремонта уточняется по модели.</p>
 <ul class="brand-overview-grid">${brandCards}</ul>
 </div></section>
 <!-- end:service-brand-index -->

@@ -3996,3 +3996,16 @@ button:disabled {
   .brand-overview-body { padding: 6px 9px 10px; }
   .brand-overview-logo { width: min(112px, 100%); }
 }
+
+/* Expanded manufacturer directory: consistent cards, accessible contrast and no duplicate names. */
+.service-matrix-brands {grid-template-columns:repeat(auto-fill,minmax(min(132px,100%),1fr));gap:10px}
+.service-matrix-brands > *, .brand-overview-identity {background:#e7e1d6;color:#202124;min-height:72px}
+.brand-overview-grid {grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));align-items:stretch;gap:14px}
+.brand-overview-card {display:flex;flex-direction:column;height:100%;border-radius:12px}
+.brand-overview-identity {flex:none;min-height:76px;padding:12px}
+.brand-overview-logo {width:min(128px,100%);height:40px;object-fit:contain}
+.brand-overview-body {flex:1;padding:12px 15px}
+.brand-overview-services a {text-decoration:none;line-height:1.35;min-height:34px}
+.brand-overview-services a:hover {text-decoration:underline}
+.brand-wordmark {font-size:17px;line-height:1.2}
+@media(max-width:520px){.brand-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.brand-overview-body{padding:8px 10px}.brand-overview-identity{min-height:64px}.service-matrix-brands{grid-template-columns:repeat(2,minmax(0,1fr))}}
