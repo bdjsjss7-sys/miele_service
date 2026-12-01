@@ -23,7 +23,7 @@
     .replace(/гаггенау|гагенау/g, 'gaggenau')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
-  const records = window.KLARWERK_GUIDES_BATCH_1 || [];
+  const records = [...(window.KLARWERK_GUIDES_BATCH_1 || []), ...(window.KLARWERK_GUIDES_BATCH_2 || [])];
   const dialog = document.createElement('dialog');
   dialog.className = 'guide-detail';
   dialog.setAttribute('aria-labelledby', 'guideDetailTitle');
@@ -31,18 +31,20 @@
   const seen = new Set();
   for (const record of records) {
     const {id, category: cat, brand: b, details} = record;
-    if (seen.has(id) || !matrix.categories[cat]?.brands.includes(b)) continue;
+    const categoryInfo = matrix.categories[cat];
+    const applicable = (record.brands || [b]).filter(brandId => categoryInfo?.brands.includes(brandId));
+    if (seen.has(id) || !applicable.length) continue;
     seen.add(id);
     const [device, symptom, causes, check] = details;
-    const maker = matrix.brands[b].label;
-    const title = device + ' ' + maker + ' ' + symptom;
+    const maker = b === 'all' ? '' : matrix.brands[b].label;
+    const title = [device, maker, symptom].filter(Boolean).join(' ');
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'related-card guide-entry';
-    Object.assign(card.dataset, {guide:'',category:cat,brand:b,keywords: symptom+' '+causes+' '+check});
+    Object.assign(card.dataset, {guide:'',category:cat,brand:b,brands:applicable.join(' '),keywords: symptom+' '+causes+' '+check+' '+applicable.map(id=>matrix.brands[id].label).join(' ')});
     const label = document.createElement('span');
     label.className = 'guide-entry__tag';
-    label.textContent = maker + ' · ' + matrix.categories[cat].label;
+    label.textContent = maker ? maker + ' · ' + categoryInfo.label : categoryInfo.label + ' · Диагностика';
     const heading = document.createElement('span');
     heading.className = 'related-card__title';
     heading.textContent = title;
@@ -57,7 +59,7 @@
       close.addEventListener('click', () => dialog.close());
       const h = document.createElement('h2'); h.id = 'guideDetailTitle'; h.textContent = title;
       dialog.append(close,h);
-      for (const [name, value] of [['Возможные причины',causes],['Что можно проверить самостоятельно',check],['Диагностика инженером','Для точного определения неисправности необходимо знать модель и обстоятельства появления симптома. Проверка узлов и электрических цепей выполняется специалистом.'],['Важно','Это общая памятка по симптому, а не подтверждённая инструкция для конкретной модели. При запахе гари, протечке или срабатывании защиты прекратите эксплуатацию.']]) {
+      for (const [name, value] of [['Применимость', b === 'all' ? 'Общие рекомендации для совместимых моделей: '+applicable.map(id=>matrix.brands[id].label).join(', ')+'. Наличие отдельных функций зависит от модели.' : maker],['Возможные причины',causes],['Что можно проверить самостоятельно',check],['Диагностика инженером','Для точного определения неисправности необходимо знать модель и обстоятельства появления симптома. Проверка узлов и электрических цепей выполняется специалистом.'],['Важно','Это общая памятка по симптому, а не подтверждённая инструкция для конкретной модели. При запахе гари, протечке или срабатывании защиты прекратите эксплуатацию.']]) {
         const section = document.createElement('section'); const heading = document.createElement('h3'); heading.textContent = name;
         const p = document.createElement('p'); p.textContent = value; section.append(heading,p); dialog.append(section);
       }
@@ -74,14 +76,15 @@
   results.after(pager);
   const entries = Array.from(results.querySelectorAll('[data-guide]'), (card) => {
     const { category, brand, keywords } = card.dataset;
+    const brands = card.dataset.brands ? card.dataset.brands.split(' ') : [brand];
     const name = matrix.categories[category]?.label || '';
     const manufacturer = matrix.brands[brand]?.label || '';
     const text = normalize(`${card.querySelector('.related-card__title').textContent} ${name} ${manufacturer} ${keywords}`);
-    return { card, category, brand, text };
+    return { card, category, brand, brands, text };
   });
 
   function addOptions(select, field, catalogue) {
-    const ids = [...new Set(entries.map((entry) => entry[field]))].filter((id) => Object.hasOwn(catalogue, id));
+    const ids = [...new Set(entries.flatMap((entry) => field === 'brand' ? entry.brands : [entry[field]]))].filter((id) => Object.hasOwn(catalogue, id));
     ids.sort((a, b) => catalogue[a].label.localeCompare(catalogue[b].label, 'ru'));
     for (const id of ids) select.add(new Option(catalogue[id].label, id));
   }
@@ -90,7 +93,7 @@
     const terms = normalize(query.value).split(' ').filter(Boolean);
     const filtered = entries.filter((entry) => {
       const visible = (!category.value || entry.category === category.value)
-        && (!brand.value || entry.brand === brand.value)
+        && (!brand.value || entry.brands.includes(brand.value))
         && terms.every((term) => entry.text.includes(term));
       return visible;
     });
