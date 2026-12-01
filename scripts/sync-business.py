@@ -6,6 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "data/business.json").read_text())
+TARIFFS = json.loads((ROOT / "data/tariffs.json").read_text())
+START_PRICES = {f'от {work["start"]} {TARIFFS["currency"]}'.casefold()
+                for group in TARIFFS["categories"].values() for work in group["works"]}
 WARRANTY = CONFIG["warranty"].rstrip(".") + "."
 HOURS = CONFIG["schedule"] or "График уточняйте по телефону"
 PRICE = "стоимость уточняется после диагностики"
@@ -13,9 +16,8 @@ ORIGIN = CONFIG["origin"]
 
 def terms(text):
     text = re.sub(r"Ежедневно,?\s*(?:с\s*)?0?8[:.]00\s*(?:до|[–—-])\s*22[:.]00", HOURS, text, flags=re.I)
-    minimum = f'от {CONFIG["minimumRepairPrice"]} {CONFIG["currency"]}'
     text = re.sub(r"(?:от\s*)?\d+(?:\s*[–—-]\s*\d+)?\s*BYN\b",
-                  lambda match: match.group() if match.group().casefold() == minimum.casefold() else "по согласованию",
+                  lambda match: match.group() if match.group().casefold() in START_PRICES else "по согласованию",
                   text, flags=re.I)
     text = re.sub(r"(?:в течение|за|от)\s+(?:15|90|20\s*[–—-]\s*40)\s+минут", "в согласованное время", text, flags=re.I)
     text = re.sub(r"гаранти(?:я|ю) до 12 месяцев", "гарантия до 5 лет", text, flags=re.I)

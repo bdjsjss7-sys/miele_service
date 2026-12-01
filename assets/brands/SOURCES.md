@@ -5,3 +5,4 @@
 - Smeg — ранее используемый векторный знак производителя из [доступного репозитория активов](https://github.com/bdjsjss7-sys/kodera/blob/f389923/public/brands/oven-smeg.svg). Файл сохранён без преобразований.
 
 Знаки идентифицируют оборудование. Права на товарные знаки принадлежат правообладателям.
+- AEG — [Home Assistant Brands, закреплённая версия](https://github.com/home-assistant/brands/tree/2c4ef0122aa01609b6eb77953ca580cda1dd087b), путь `core_integrations/aeg/logo@2x.png`. Сохранены цвета и пропорции, удалены прозрачные поля, WebP без потерь.

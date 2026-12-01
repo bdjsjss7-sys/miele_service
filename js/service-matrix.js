@@ -8,7 +8,9 @@
     bosch: { label: 'Bosch', url: '/bosch.html' }, siemens: { label: 'Siemens', url: '/siemens.html' },
     vzug: { label: 'V-ZUG' }, asko: { label: 'ASKO' }, jura: { label: 'Jura' },
     bora: { label: 'BORA' }, wolf: { label: 'Wolf' }, dyson: { label: 'Dyson' },
-    laurastar: { label: 'Laurastar' }, philips: { label: 'Philips' }, irobot: { label: 'iRobot' }
+    laurastar: { label: 'Laurastar' }, philips: { label: 'Philips' }, irobot: { label: 'iRobot' },
+    aeg: { label: 'AEG' }, kuppersbusch: { label: 'Küppersbusch' }, dedietrich: { label: 'De Dietrich' },
+    franke: { label: 'Franke' }, bertazzoni: { label: 'Bertazzoni' }
   };
 
   // A pair-specific path exists only when that service page is published. The category URL
@@ -29,26 +31,27 @@
     },
     wash: {
       label: 'Стиральные машины', url: '/washing-machines.html', services: {
-        miele: '/miele-washing-machines.html', neff: null, bosch: null, siemens: null, smeg: null
+        miele: '/miele-washing-machines.html', neff: null, bosch: null, siemens: null, smeg: null, asko: null, vzug: null, aeg: null
       }
     },
     dryer: {
       label: 'Сушильные машины', url: '/dryers.html', services: {
-        miele: '/miele-dryers.html', bosch: null, siemens: null
+        miele: '/miele-dryers.html', bosch: null, siemens: null, asko: null, vzug: null, aeg: null
       }
     },
     oven: {
       label: 'Духовые шкафы', url: '/ovens.html', services: {
         miele: '/miele-ovens.html', neff: '/neff-ovens.html', gaggenau: '/gaggenau-ovens.html',
         bosch: '/bosch-ovens.html', siemens: '/siemens-ovens.html', smeg: '/smeg-ovens.html',
-        vzug: '/v-zug-ovens.html', wolf: '/wolf-ovens.html'
+        vzug: '/v-zug-ovens.html', wolf: '/wolf-ovens.html', bertazzoni: null
       }
     },
     induction: {
       label: 'Индукционные панели', url: '/induction.html', services: {
         miele: '/miele-induction-hobs.html', neff: '/neff-induction-hobs.html', bosch: '/bosch-induction-hobs.html',
         gaggenau: '/gaggenau-induction-hobs.html', smeg: '/smeg-induction-hobs.html',
-        vzug: '/v-zug-induction-hobs.html', wolf: '/wolf-induction-hobs.html', bora: '/bora-induction-hobs.html'
+        vzug: '/v-zug-induction-hobs.html', wolf: '/wolf-induction-hobs.html', bora: '/bora-induction-hobs.html',
+        siemens: null, kuppersbusch: null, dedietrich: null
       }
     },
     vacuum: {
@@ -64,7 +67,7 @@
       label: 'Микроволновые печи', url: '/microwaves.html', services: { miele: null, neff: null, bosch: null, siemens: null, smeg: null }
     },
     hood: {
-      label: 'Вытяжки', url: '/hoods.html', services: { miele: null, neff: null, gaggenau: null, bosch: null, siemens: null }
+      label: 'Вытяжки', url: '/hoods.html', services: { miele: null, neff: null, gaggenau: null, bosch: null, siemens: null, bora: null, franke: null }
     },
     board: {
       label: 'Электронные модули', url: '/appliance-control-board-repair.html', services: { miele: null }
@@ -74,16 +77,16 @@
   // These are prospective coverage decisions, not automatically available repair services.
   const pending = {
     coffee: {
-      delonghi: 'De’Longhi', philips: 'Philips', saeco: 'Saeco', krups: 'Krups', melitta: 'Melitta', nivona: 'Nivona'
+      delonghi: 'De’Longhi', philips: 'Philips', saeco: 'Saeco', krups: 'Krups', melitta: 'Melitta', nivona: 'Nivona', bosch: 'Bosch', siemens: 'Siemens', gaggia: 'Gaggia'
     },
     dish: { aeg: 'AEG', electrolux: 'Electrolux', gorenje: 'Gorenje', whirlpool: 'Whirlpool', haier: 'Haier', beko: 'Beko', hotpoint: 'Hotpoint-Ariston', hansa: 'Hansa', kuppersberg: 'Kuppersberg', korting: 'Korting' },
-    wash: { asko: 'ASKO', aeg: 'AEG', electrolux: 'Electrolux', gorenje: 'Gorenje', samsung: 'Samsung', lg: 'LG', whirlpool: 'Whirlpool', haier: 'Haier', beko: 'Beko', hotpoint: 'Hotpoint-Ariston', hansa: 'Hansa' },
-    dryer: { asko: 'ASKO', aeg: 'AEG', electrolux: 'Electrolux', samsung: 'Samsung', lg: 'LG', whirlpool: 'Whirlpool', gorenje: 'Gorenje', haier: 'Haier', beko: 'Beko', hotpoint: 'Hotpoint-Ariston' },
-    oven: { kuppersbusch: 'Küppersbusch', dedietrich: 'De Dietrich', bertazzoni: 'Bertazzoni', fulgor: 'Fulgor Milano', gorenje: 'Gorenje', aeg: 'AEG', electrolux: 'Electrolux', hansa: 'Hansa', whirlpool: 'Whirlpool', kuppersberg: 'Kuppersberg', korting: 'Korting', kaiser: 'Kaiser', beko: 'Beko', hotpoint: 'Hotpoint-Ariston' },
-    induction: { siemens: 'Siemens', kuppersbusch: 'Küppersbusch', dedietrich: 'De Dietrich', bertazzoni: 'Bertazzoni', fulgor: 'Fulgor Milano', gorenje: 'Gorenje', aeg: 'AEG', electrolux: 'Electrolux', hansa: 'Hansa', beko: 'Beko', kuppersberg: 'Kuppersberg', korting: 'Korting', kaiser: 'Kaiser', whirlpool: 'Whirlpool' },
-    vacuum: { samsung: 'Samsung', lg: 'LG', philips: 'Philips', roborock: 'Roborock', dreame: 'Dreame', xiaomi: 'Xiaomi', tefal: 'Tefal', rowenta: 'Rowenta', karcher: 'Kärcher', thomas: 'Thomas', electrolux: 'Electrolux' },
+    wash: { electrolux: 'Electrolux', gorenje: 'Gorenje', samsung: 'Samsung', lg: 'LG', whirlpool: 'Whirlpool', haier: 'Haier', beko: 'Beko', hotpoint: 'Hotpoint-Ariston', hansa: 'Hansa', indesit: 'Indesit', candy: 'Candy', hoover: 'Hoover' },
+    dryer: { electrolux: 'Electrolux', samsung: 'Samsung', lg: 'LG', whirlpool: 'Whirlpool', gorenje: 'Gorenje', haier: 'Haier', beko: 'Beko', hotpoint: 'Hotpoint-Ariston', candy: 'Candy', hoover: 'Hoover', indesit: 'Indesit' },
+    oven: { kuppersbusch: 'Küppersbusch', dedietrich: 'De Dietrich', fulgor: 'Fulgor Milano', gorenje: 'Gorenje', aeg: 'AEG', electrolux: 'Electrolux', hansa: 'Hansa', whirlpool: 'Whirlpool', kuppersberg: 'Kuppersberg', korting: 'Korting', kaiser: 'Kaiser', beko: 'Beko', hotpoint: 'Hotpoint-Ariston' },
+    induction: { bertazzoni: 'Bertazzoni', fulgor: 'Fulgor Milano', gorenje: 'Gorenje', aeg: 'AEG', electrolux: 'Electrolux', hansa: 'Hansa', beko: 'Beko', kuppersberg: 'Kuppersberg', korting: 'Korting', kaiser: 'Kaiser', whirlpool: 'Whirlpool' },
+    vacuum: { samsung: 'Samsung', lg: 'LG', philips: 'Philips', roborock: 'Roborock', dreame: 'Dreame', xiaomi: 'Xiaomi', tefal: 'Tefal', rowenta: 'Rowenta', karcher: 'Kärcher', thomas: 'Thomas', electrolux: 'Electrolux', hoover: 'Hoover', eufy: 'eufy', ecovacs: 'Ecovacs' },
     microwave: { samsung: 'Samsung', lg: 'LG', whirlpool: 'Whirlpool', panasonic: 'Panasonic', gorenje: 'Gorenje', sharp: 'Sharp', beko: 'Beko', hotpoint: 'Hotpoint-Ariston', haier: 'Haier' },
-    hood: { franke: 'Franke', elica: 'Elica', faber: 'Faber', kuppersberg: 'Kuppersberg', korting: 'Korting', kaiser: 'Kaiser', hansa: 'Hansa', beko: 'Beko', electrolux: 'Electrolux', gorenje: 'Gorenje', whirlpool: 'Whirlpool', hotpoint: 'Hotpoint-Ariston' },
+    hood: { elica: 'Elica', faber: 'Faber', kuppersberg: 'Kuppersberg', korting: 'Korting', kaiser: 'Kaiser', hansa: 'Hansa', beko: 'Beko', electrolux: 'Electrolux', gorenje: 'Gorenje', whirlpool: 'Whirlpool', hotpoint: 'Hotpoint-Ariston' },
     ironing: { tefal: 'Tefal', rowenta: 'Rowenta', braun: 'Braun' }
   };
 

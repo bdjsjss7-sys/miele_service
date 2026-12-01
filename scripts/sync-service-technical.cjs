@@ -26,6 +26,7 @@ function attachHero(html, source) {
 
 function updateVacuumCopy(html) {
   const business = JSON.parse(readFileSync(join(root, 'data/business.json'), 'utf8'));
+  const tariffs = JSON.parse(readFileSync(join(root, "data/tariffs.json"), "utf8"));
   const introduction = `<div class="content-text">
         <div class="section__label">О направлении</div>
         <h2 class="content-text__title">Ремонт пылесосов на дому в Гродно</h2>
@@ -48,7 +49,7 @@ function updateVacuumCopy(html) {
     explanation < explanations.length ? `${open}${esc(explanations[explanation++])}${close}` : original);
 
   const faq = {
-    'Сколько стоит ремонт пылесоса?': `Общий ориентир по ремонту бытовой техники — от ${business.minimumRepairPrice} ${business.currency}. Цену конкретных работ и комплектующих согласуем после диагностики.`,
+    'Сколько стоит ремонт пылесоса?': `Устранение засора — от ${tariffs.categories.vacuum.works.find(work => work.id === "work-1").start} ${tariffs.currency}. Тарифы на остальные работы приведены в таблице категории. Комплектующие учитываются отдельно.`,
     'Можно ли заменить аккумулятор у Dyson?': 'Возможность замены зависит от полного индекса пылесоса и маркировки батареи. Инженер проверяет батарею и цепь заряда до подбора совместимого узла.',
     'Ремонтируете ли вы пылесосы Miele на дому?': 'Уточняем модель и характер неисправности. Возможность выезда и объём работ согласуем при обращении. Для проверки отдельного узла может потребоваться стенд.',
     'Какая гарантия на ремонт пылесоса?': business.warranty,

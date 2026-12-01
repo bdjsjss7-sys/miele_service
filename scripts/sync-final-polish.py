@@ -6,7 +6,9 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 BUSINESS = json.loads((ROOT / "data/business.json").read_text())
-MINIMUM = f'от {BUSINESS["minimumRepairPrice"]} {BUSINESS["currency"]}'
+TARIFFS = json.loads((ROOT / "data/tariffs.json").read_text())
+MINIMUM_PRICE = min(work["start"] for group in TARIFFS["categories"].values() for work in group["works"])
+MINIMUM = f'от {MINIMUM_PRICE} {TARIFFS["currency"]}'
 PRICE_COPY = f'Ремонт бытовой техники — {MINIMUM}. Итоговую стоимость согласуем после диагностики. Необходимые комплектующие учитываются отдельно.'
 WARRANTY = BUSINESS["warranty"].rstrip(".") + "."
 CONTACT = html.escape(BUSINESS["phoneDisplay"])
