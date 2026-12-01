@@ -243,116 +243,143 @@
      6. КАЛЬКУЛЯТОР
      ========================================================== */
   function initCalculator() {
-    const calcValue = document.getElementById('calcValue');
-    const typeGroup = document.querySelector('.calc__options[data-group="type"]');
-    const brandGroup = document.querySelector('.calc__options[data-group="brand"]');
+    const calculator = document.getElementById('calculator');
+    const matrix = window.KLARWERK_SERVICE_MATRIX;
+    if (!calculator || !matrix) return;
+
+    const controls = calculator.querySelector('[data-calculator-controls]');
     const handoff = document.getElementById('calcHandoff');
     const contactForm = document.getElementById('contact-form');
-    const matrix = window.KLARWERK_SERVICE_MATRIX;
-    if (!calcValue || !typeGroup || !brandGroup || !matrix) return;
-
-    const symptom = document.getElementById('calcSymptom');
-    const note = document.querySelector('.calc__result-note');
-    const state = { type: '', brand: '' };
+    const result = calculator.querySelector('#calcSelection');
+    const note = calculator.querySelector('.calc__result-note');
+    const state = { type: '', brand: '', symptom: null };
     const separateSymptoms = {
       hood: ['Слабая тяга', 'Шум или вибрация', 'Не работает мотор или подсветка', 'Не реагируют кнопки'],
       board: ['Не включается после сбоя питания', 'Не реагирует на управление', 'Видна ошибка электроники'],
     };
+    if (!controls || !result) return;
+
+    const pickers = Object.fromEntries([...controls.querySelectorAll('[data-picker]')].map(picker => [picker.dataset.picker, picker]));
+    const placeholders = { type: 'Выберите технику', brand: 'Выберите производителя', symptom: 'Выберите симптом' };
     let started = false;
     let lastHandoff = '';
 
-    const selectButtons = (group, entries, active) => {
-      group.replaceChildren(...entries.map(([value, name]) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'chip';
-        button.dataset.value = value;
-        button.textContent = name;
-        button.setAttribute('aria-pressed', String(value === active));
-        button.classList.toggle('is-active', value === active);
-        return button;
-      }));
-    };
-
-    const showBrands = () => {
-      const brandIds = matrix.categories[state.type]?.brands || [];
-      selectButtons(brandGroup, [
-        ...brandIds.map(id => [id, matrix.brands[id].label]),
-        ...(!state.type || brandIds.includes('other') ? [] : [['other', 'Другая марка — уточнить']]),
-      ], state.brand);
-    };
-
-    const showSymptoms = () => {
-      if (!symptom) return;
-      const key = state.type === 'microwave' ? 'micro' : state.type === 'ironing' ? 'iron' : state.type;
-      const labels = BREAKDOWNS[key]?.map(item => item.title) || separateSymptoms[key] || [];
-      symptom.disabled = !state.type;
-      symptom.replaceChildren(new Option('Симптом не выбран', ''), ...labels.map(label => new Option(label, label)));
-      if (state.type) symptom.add(new Option('Опишу в заявке', ''));
-    };
-
-    const update = () => {
-      const service = state.type && state.brand ? matrix.getService(state.type, state.brand) : null;
-      calcValue.textContent = 'Стоимость уточняется после диагностики';
-      if (note) {
-        note.textContent = !state.type
-          ? 'Выберите тип техники и марку. Итоговую смету в BYN согласуем до ремонта.'
-          : state.brand && service?.status !== 'listed'
-            ? 'Возможность обслуживания этой марки уточните у инженера. Итоговую смету в BYN согласуем до ремонта.'
-            : 'На смету в BYN влияют неисправность, объём работ и стоимость деталей. Итог согласуем до ремонта.';
-      }
-    };
-
-    const trackStep = (step) => {
+    function trackStep(step) {
       if (!started) {
         metrikaGoal('calculator_start');
         started = true;
       }
       metrikaGoal('calculator_selection', { step });
-    };
+    }
 
-    selectButtons(typeGroup, Object.entries(matrix.categories).map(([id, category]) => [id, category.label]), state.type);
-    showBrands();
-    showSymptoms();
-    update();
+    function entryLabel(key) {
+      if (key === 'type') return matrix.categories[state.type]?.label;
+      if (key === 'brand') return state.brand === 'other'
+        ? 'Другая марка'
+        : matrix.getService(state.type, state.brand).brand?.label;
+      return state.symptom === '' ? 'Опишу в заявке' : state.symptom;
+    }
 
-    typeGroup.addEventListener('click', event => {
-      const chip = event.target.closest('button[data-value]');
-      if (!chip || !matrix.categories[chip.dataset.value] || state.type === chip.dataset.value) return;
-      state.type = chip.dataset.value;
-      state.brand = '';
-      for (const button of typeGroup.querySelectorAll('button[data-value]')) {
-        const active = button === chip;
-        button.classList.toggle('is-active', active);
-        button.setAttribute('aria-pressed', String(active));
+    function updateSummary() {
+      const service = matrix.getService(state.type, state.brand);
+      note.textContent = state.brand && service.status !== 'listed'
+        ? 'Возможность обслуживания этой марки уточнит инженер. Итоговая смета — после диагностики.'
+        : 'Окончательная смета — после диагностики. Комплектующие учитываются отдельно.';
+      const selection = Object.keys(pickers).map(entryLabel).filter(Boolean);
+      result.hidden = !selection.length;
+      result.textContent = selection.join(' · ');
+    }
+
+    function renderPicker(key, groups) {
+      const picker = pickers[key];
+      const summary = picker.querySelector('summary');
+      const available = groups.some(group => group.entries.length);
+      const options = picker.querySelector('.calc-picker__options');
+      picker.querySelector('[data-picker-value]').textContent = entryLabel(key)
+        || (available ? placeholders[key] : 'Сначала выберите технику');
+      picker.toggleAttribute('data-picker-disabled', !available);
+      summary.setAttribute('aria-disabled', String(!available));
+      options.replaceChildren();
+      for (const { label, entries } of groups) {
+        if (!entries.length) continue;
+        if (label) {
+          const caption = document.createElement('p');
+          caption.className = 'calc-picker__group';
+          caption.textContent = label;
+          options.append(caption);
+        }
+        for (const [value, name] of entries) {
+          const option = document.createElement('button');
+          option.type = 'button';
+          option.className = 'chip';
+          option.dataset.value = value;
+          option.textContent = name;
+          const selected = value === state[key];
+          option.classList.toggle('is-active', selected);
+          option.setAttribute('aria-pressed', String(selected));
+          option.addEventListener('click', () => {
+            if (state[key] !== value) {
+              state[key] = value;
+              if (key === 'type') {
+                state.brand = '';
+                state.symptom = null;
+              }
+              render();
+              trackStep(key === 'type' ? 'category' : key);
+            }
+            picker.open = false;
+            summary.focus();
+          });
+          options.append(option);
+        }
       }
-      showBrands();
-      showSymptoms();
-      update();
-      trackStep('category');
-    });
+    }
 
-    brandGroup.addEventListener('click', event => {
-      const chip = event.target.closest('button[data-value]');
-      if (!chip || state.brand === chip.dataset.value) return;
-      state.brand = chip.dataset.value;
-      for (const button of brandGroup.querySelectorAll('button[data-value]')) {
-        const active = button === chip;
-        button.classList.toggle('is-active', active);
-        button.setAttribute('aria-pressed', String(active));
-      }
-      update();
-      trackStep('brand');
-    });
+    function render() {
+      renderPicker('type', [{ entries: Object.entries(matrix.categories).map(([id, category]) => [id, category.label]) }]);
+      const listed = (matrix.categories[state.type]?.brands || []).map(id => [id, matrix.brands[id].label]);
+      const pending = state.type ? Object.entries(matrix.pending[state.type] || {}) : [];
+      renderPicker('brand', [
+        { entries: listed },
+        { label: 'Обслуживание уточняется', entries: state.type ? [...pending, ['other', 'Другая марка']] : [] },
+      ]);
+      const symptomKey = state.type === 'microwave' ? 'micro' : state.type === 'ironing' ? 'iron' : state.type;
+      const symptoms = BREAKDOWNS[symptomKey]?.map(item => item.title) || separateSymptoms[symptomKey] || [];
+      renderPicker('symptom', [
+        { entries: state.type ? [...symptoms.map(title => [title, title]), ['', 'Опишу в заявке']] : [] },
+      ]);
+      updateSummary();
+    }
 
-    symptom?.addEventListener('change', () => trackStep('symptom'));
+    for (const picker of Object.values(pickers)) {
+      const summary = picker.querySelector('summary');
+      summary.addEventListener('click', event => {
+        if (picker.hasAttribute('data-picker-disabled')) {
+          event.preventDefault();
+          return;
+        }
+        if (!picker.open) {
+          for (const other of Object.values(pickers)) if (other !== picker) other.open = false;
+        }
+      });
+      picker.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !picker.open) return;
+        event.preventDefault();
+        event.stopPropagation();
+        picker.open = false;
+        summary.focus();
+      });
+    }
+
+    render();
+    controls.hidden = false;
 
     handoff?.addEventListener('click', () => {
       if (!state.type || !contactForm) return;
       const details = {
         device_category: matrix.categories[state.type].label,
-        device_brand: state.brand === 'other' ? 'Другая марка — уточнить' : matrix.brands[state.brand]?.label,
-        device_symptom: symptom?.value,
+        device_brand: entryLabel('brand'),
+        device_symptom: state.symptom,
       };
       let summary = contactForm.querySelector('.form-calc-summary');
       if (!summary) {

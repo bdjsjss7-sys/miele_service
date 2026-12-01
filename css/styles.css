@@ -3880,3 +3880,155 @@ button:disabled {
   border-radius: 2px;
   background: var(--text);
 }
+
+/* Производители и предметные иллюстрации услуг. */
+.home-brand-overview .section__head {
+  max-width: 760px;
+  margin-bottom: clamp(24px, 4vw, 46px);
+}
+
+.brand-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: start;
+  gap: 12px;
+  list-style: none;
+}
+
+.brand-overview-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.brand-overview-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 11px;
+  margin-bottom: 8px;
+}
+
+.brand-overview-identity h3 {
+  flex: 1 1 76px;
+  min-width: 0;
+  font: 600 16px/1.3 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+.brand-overview-identity a:hover,
+.brand-overview-services a:hover {
+  color: var(--brass-2);
+}
+
+.brand-overview-logo {
+  display: block;
+  width: 100px;
+  height: 34px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  object-fit: contain;
+  background: var(--text);
+}
+
+.brand-overview-services {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 3px 12px;
+  list-style: none;
+}
+
+.brand-overview-services a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  color: var(--text-2);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+
+.home-guide-link {
+  border-block: 1px solid var(--border);
+  background: var(--bg-3);
+}
+
+.home-guide-link .section__head {
+  margin-bottom: 24px;
+}
+
+.service-matrix-pending {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.service-matrix-pending summary { color: var(--brass-2); cursor: pointer; }
+.service-matrix-pending summary + * { margin-top: 8px; }
+
+.page-hero--photo.service-hero-photo::before {
+  left: 36%;
+  background-position: 62% center;
+  filter: saturate(.87) contrast(1.05) brightness(.93);
+  mask-image: linear-gradient(90deg, transparent, #000 29%);
+}
+
+.page-hero--photo.service-hero-photo::after {
+  background:
+    linear-gradient(90deg, #0a0a0a 0%, rgba(10,10,10,.88) 34%, rgba(10,10,10,.53) 56%, rgba(10,10,10,.09) 100%),
+    linear-gradient(180deg, rgba(10,10,10,.48), transparent 35%, transparent 64%, rgba(10,10,10,.88));
+}
+
+.service-hero-photo .page-hero__title em {
+  white-space: nowrap;
+}
+
+.service-editorial-media {
+  overflow: hidden;
+  width: min(100%, 768px);
+  margin: clamp(20px, 4vw, 38px) auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.service-editorial-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.service-editorial-media figcaption {
+  padding: 10px 15px;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+@media (max-width: 768px) {
+  .page-hero--photo.service-hero-photo::before {
+    left: 0;
+    background-position: 69% center;
+    mask-image: none;
+  }
+
+  .page-hero--photo.service-hero-photo::after {
+    background:
+      linear-gradient(90deg, rgba(10,10,10,.9), rgba(10,10,10,.62)),
+      linear-gradient(180deg, rgba(10,10,10,.45), transparent 28%, rgba(10,10,10,.89));
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .brand-overview-card { padding: 10px; }
+  .brand-overview-identity h3 { flex-basis: 100%; }
+  .brand-overview-logo { width: 88px; height: 31px; }
+}

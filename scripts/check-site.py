@@ -25,7 +25,12 @@ class Page(HTMLParser):
         if a.get('id'): self.ids.add(a['id'])
         if tag=='h1': self.headings+=1
         if tag=='title': self.in_title=True
-        if tag=='meta': self.meta[a.get('name') or a.get('property')]=a.get('content')
+        if tag=='meta':
+            field=a.get('name') or a.get('property')
+            value=a.get('content')
+            self.meta[field]=value
+            if value and field in {'og:image','og:image:secure_url','twitter:image'}:
+                self.references.append((tag,value))
         if tag=='link' and a.get('rel')=='canonical': self.meta['canonical']=a.get('href')
         for attribute in ('href','src'):
             if a.get(attribute): self.references.append((tag,a[attribute]))

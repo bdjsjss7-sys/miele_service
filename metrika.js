@@ -110,37 +110,43 @@
   };
 
   function initPreferences() {
-    const footer = document.querySelector('footer');
-    if (!footer) return;
-    const container = document.createElement('div');
-    container.className = 'analytics-preferences';
-    const note = document.createElement('p');
-    note.setAttribute('role', 'status');
-    const actions = document.createElement('div');
-    actions.className = 'analytics-preferences__actions';
-    const allow = document.createElement('button');
-    const deny = document.createElement('button');
-    for (const button of [allow, deny]) {
-      button.className = 'btn btn--ghost';
-      button.type = 'button';
-    }
-    allow.textContent = 'Разрешить статистику';
-    deny.textContent = 'Отключить статистику';
-    actions.append(allow, deny);
-    container.append(note, actions);
-    footer.append(container);
+    const trigger = document.querySelector('[data-analytics-preferences]');
+    if (!trigger || !window.HTMLDialogElement) return;
+    const dialog = document.createElement('dialog');
+    dialog.className = 'analytics-dialog';
+    dialog.setAttribute('aria-labelledby', 'analytics-dialog-title');
+    dialog.setAttribute('aria-describedby', 'analytics-dialog-description');
+    dialog.innerHTML = `
+      <div class="analytics-dialog__head">
+        <h2 id="analytics-dialog-title">Статистика посещений</h2>
+        <button type="button" class="analytics-dialog__close" aria-label="Закрыть настройки" autofocus>×</button>
+      </div>
+      <p id="analytics-dialog-description">С вашего разрешения Яндекс Метрика помогает нам понять, какие страницы полезны посетителям и удобно ли пользоваться сайтом. От выбора не зависит доступ к услугам.</p>
+      <p class="analytics-dialog__status" role="status"></p>
+      <div class="analytics-dialog__actions">
+        <button type="button" data-choice="allow">Разрешить аналитику</button>
+        <button type="button" data-choice="deny">Отказаться</button>
+      </div>
+      <a class="analytics-dialog__policy" href="/privacy.html">Политика конфиденциальности</a>`;
+    document.body.append(dialog);
 
+    const close = dialog.querySelector('.analytics-dialog__close');
+    const status = dialog.querySelector('.analytics-dialog__status');
+    trigger.hidden = false;
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.addEventListener('click', () => dialog.showModal());
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
     onPreferenceChange = () => {
-      note.textContent = consent === 'allow'
-        ? 'Статистика посещений включена.'
-        : 'Статистика посещений выключена.';
-      allow.setAttribute('aria-pressed', String(consent === 'allow'));
-      deny.setAttribute('aria-pressed', String(consent === 'deny'));
+      status.textContent = consent === 'allow' ? 'Ваш выбор: аналитика разрешена.'
+        : consent === 'deny' ? 'Ваш выбор: аналитика выключена.' : 'Аналитика выключена, пока вы не сделаете выбор.';
     };
-    for (const [button, value] of [[allow, 'allow'], [deny, 'deny']]) {
+    for (const button of dialog.querySelectorAll('[data-choice]')) {
       button.addEventListener('click', () => {
+        const value = button.dataset.choice;
         store('localStorage', preferenceKey, value);
         updatePreference(value);
+        dialog.close();
       });
     }
     onPreferenceChange();

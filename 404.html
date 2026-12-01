@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a">
-<title>Страница не найдена — 404 | KLARWERK</title>
-<meta name="description" content="Запрашиваемая страница не найдена. Вернитесь на главную или свяжитесь с нами по телефону +375 29 529-36-44.">
+<title>Страница не найдена | KLARWERK</title>
+<meta name="description" content="Страница Clarverk не найдена. Вернитесь к списку услуг, справочнику или контактам сервиса.">
 <meta name="robots" content="noindex, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=15">
+<link rel="stylesheet" href="css/styles.css?v=17">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
 <style>
@@ -152,7 +152,7 @@
   .err-code { font-size: 6rem; }
 }
 </style>
-<script type="text/javascript" src="/metrika.js?v=12"></script>
+<script type="text/javascript" src="/metrika.js?v=16"></script>
 
 <!-- KLARWERK SEO -->
 <link rel="canonical" href="https://www.premium-remont-miele.pro/404.html">
@@ -160,15 +160,16 @@
 <meta property="og:image" content="https://www.premium-remont-miele.pro/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KLARWERK — инженерный ремонт премиальной техники">
+<meta property="og:image:alt" content="Инженерный ремонт бытовой техники Clarverk в Гродно">
 <meta property="og:site_name" content="KLARWERK">
 <meta property="og:locale" content="ru_BY">
-<meta property="og:title" content="Страница не найдена — 404 | KLARWERK">
-<meta property="og:description" content="Запрашиваемая страница не найдена. Вернитесь на главную или свяжитесь с нами по телефону +375 29 529-36-44.">
+<meta property="og:title" content="Страница не найдена | KLARWERK">
+<meta property="og:description" content="Страница Clarverk не найдена. Вернитесь к списку услуг, справочнику или контактам сервиса.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Страница не найдена — 404 | KLARWERK">
-<meta name="twitter:description" content="Запрашиваемая страница не найдена. Вернитесь на главную или свяжитесь с нами по телефону +375 29 529-36-44.">
+<meta name="twitter:title" content="Страница не найдена | KLARWERK">
+<meta name="twitter:description" content="Страница Clarverk не найдена. Вернитесь к списку услуг, справочнику или контактам сервиса.">
 <meta name="twitter:image" content="https://www.premium-remont-miele.pro/assets/og-cover.png">
+<link rel="stylesheet" href="/css/polish.css?v=1">
 </head>
 <body>
 
@@ -207,10 +208,7 @@
     <div>
       <div class="err-code">404</div>
       <h1 class="err-title">Такой страницы нет — <em>но техника всё ещё может сломаться</em></h1>
-      <p class="err-text">
-        Возможно, страница была удалена, переименована или вы ошиблись в адресе.
-        Вернитесь на главную или позвоните — поможем с ремонтом вашей премиальной техники.
-      </p>
+      <p class="err-text">Проверьте адрес или вернитесь к списку услуг.</p>
       <div class="err-actions">
         <a href="/" class="btn btn--primary">
           <span>На главную</span>
@@ -257,30 +255,35 @@
 </section>
 
 <!-- ДОБАВЛЕН ФУТЕР -->
-<footer class="footer">
-  <div class="container footer__inner">
-    <div class="footer__brand">
-      <span class="header__logo-mark">K</span>
-      <span class="header__logo-text">KLARWERK</span>
+<footer class="footer site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__identity">
+      <a class="header__logo" href="/" aria-label="KLARWERK, главная"><span class="header__logo-mark" aria-hidden="true">K</span><span class="header__logo-text">KLARWERK</span></a>
+      <p>Инженерный ремонт бытовой техники на дому в Гродно.</p>
     </div>
-    <div class="footer__copy">
-      © 2014–2026 KLARWERK. Инженерный ремонт бытовой техники в Гродно.<br>
-      <span style="display: inline-flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; font-size: 12px; line-height: 1.5; opacity: 0.68;"><span>ИП «Петревич Диана Олеговна»</span><span>УНП 591963341</span></span>
+    <nav class="site-footer__nav" aria-label="Услуги и справочник">
+      <span class="site-footer__heading">Ремонт</span>
+      <a href="/services.html">Виды техники</a><a href="/prices.html">Стоимость</a>
+      <a href="/repair-guides.html">Справочник</a><a href="/guarantee.html">Гарантия</a><a href="/faq.html">Частые вопросы</a>
+    </nav>
+    <nav class="site-footer__nav" aria-label="Информация о сервисе">
+      <span class="site-footer__heading">О сервисе</span>
+      <a href="/about.html">О Clarverk</a><a href="/cases.html">Кейсы</a><a href="/reviews.html">Отзывы</a><a href="/contacts.html">Контакты</a>
+    </nav>
+    <div class="site-footer__contacts">
+      <span class="site-footer__heading">Гродно, Беларусь</span>
+      <a class="site-footer__phone" href="tel:+375295293644">+375 29 529-36-44</a>
+      <p>ИП «Петревич Диана Олеговна»<br>УНП 591963341</p>
     </div>
-    <div class="footer__links">
-      <a href="services.html">Услуги</a>
-      <a href="prices.html">Цены</a>
-      <a href="cases.html">Кейсы</a>
-      <a href="guarantee.html">Гарантия</a>
-      <a href="faq.html">Вопросы</a>
-      <a href="about.html">О сервисе</a>
-      <a href="contacts.html">Контакты</a>
-      <a href="privacy.html">Политика</a>
+    <div class="site-footer__legal">
+      <span>© KLARWERK</span>
+      <a href="/privacy.html">Политика конфиденциальности</a>
+      <button class="site-footer__preferences" type="button" data-analytics-preferences hidden>Настройки конфиденциальности</button>
     </div>
   </div>
 </footer>
 
-<script src="/js/service-matrix.js?v=1"></script>
-<script src="js/script.js?v=12"></script>
+<script src="/js/service-matrix.js?v=2"></script>
+<script src="js/script.js?v=17"></script>
 </body>
 </html>
