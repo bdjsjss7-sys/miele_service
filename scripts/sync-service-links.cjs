@@ -9,7 +9,7 @@ const { categories, brands, pending, getService } = sandbox.window.KLARWERK_SERV
 const esc = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
 function logo(brand, className = '') {
-  const source = ['svg', 'webp'].map(extension => `/assets/brands/${brand}.${extension}`)
+  const source = ['svg', 'webp', 'png'].map(extension => `/assets/brands/${brand}.${extension}`)
     .find(url => existsSync(join(root, url.slice(1))));
   return source ? `<img${className ? ` class="${className}"` : ''} src="${source}" alt="${esc(brands[brand].label)}" width="118" height="42" loading="lazy">` : '';
 }
