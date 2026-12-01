@@ -277,7 +277,7 @@
       if (key === 'brand') return state.brand === 'other'
         ? 'Другая марка'
         : matrix.getService(state.type, state.brand).brand?.label;
-      return state.symptom;
+      return state.symptom === '' ? 'Опишу в заявке' : state.symptom;
     }
 
     function updateSummary() {

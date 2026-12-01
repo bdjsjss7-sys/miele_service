@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=16">
+<link rel="stylesheet" href="css/styles.css?v=17">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
 <style>
@@ -464,29 +464,10 @@
 <section class="section section--no-top">
   <div class="container">
 
-    <div class="cases-stats">
-      <div class="cases-stat">
-        <div class="cases-stat__value">4200+</div>
-        <div class="cases-stat__label">Ремонтов сделано</div>
-      </div>
-      <div class="cases-stat">
-        <div class="cases-stat__value">71%</div>
-        <div class="cases-stat__label">С первого визита</div>
-      </div>
-      <div class="cases-stat">
-        <div class="cases-stat__value">12 лет</div>
-        <div class="cases-stat__label">На рынке Гродно</div>
-      </div>
-      <div class="cases-stat">
-        <div class="cases-stat__value">4.9</div>
-        <div class="cases-stat__label">Средняя оценка</div>
-      </div>
-    </div>
-
     <div class="section__head">
       <div class="section__label">01 — Примеры работ</div>
       <h2 class="section__title">Кейсы <em>по категориям</em></h2>
-      <p class="section__lead">Выберите категорию техники — увидите примеры реальных ремонтов. Имена клиентов не публикуем, модели указываем.</p>
+      <p class="section__lead">Выберите категорию, чтобы увидеть симптомы и примеры работ. Эти материалы помогают подготовиться к диагностике.</p>
     </div>
 
     <div class="cases-tabs" id="casesTabs"></div>
@@ -505,18 +486,8 @@
     <div class="cases-info">
       <div>
         <div class="section__label">02 — Почему открытые кейсы</div>
-        <h2 class="cases-info__title">Мы показываем <em>то, что обычно скрывают</em></h2>
-        <p class="cases-info__text">
-          Большинство сервисов пишут «успешно отремонтировали». Мы идём дальше:
-          указываем модель, симптом, что именно сделали, сколько времени заняло,
-          сколько это стоило и на какой срок дали гарантию. Так клиент может
-          сравнить наши цены и подход с любым конкурентом — открыто.
-        </p>
-      </div>
-      <div class="cases-info__right">
-        <div class="cases-info__circle">
-          <div class="cases-info__circle-text">71%</div>
-        </div>
+        <h2 class="cases-info__title">Как читать <em>примеры ремонта</em></h2>
+        <p class="cases-info__text">К одному и тому же симптому могут приводить разные поломки. Сравните условия появления сбоя и индекс вашей модели. Реальный объём работ и смету обсуждаем после диагностики.</p>
       </div>
     </div>
   </div>
@@ -528,7 +499,7 @@
       <div class="contacts__left">
         <div class="section__label">03 — Вызвать инженера</div>
         <h2 class="contacts__title">Обсудим <em>вашу задачу</em></h2>
-        <p class="contacts__lead">Опишите модель и симптом — назовём вилку цены сразу. Или оставьте заявку, диспетчер перезвонит в согласованное время.</p>
+        <p class="contacts__lead">Опишите модель и симптом — уточним, что нужно для оценки стоимости. Или оставьте заявку, диспетчер перезвонит в согласованное время.</p>
 
         <div class="contacts__list">
           <a href="tel:+375295293644" class="contacts__item">
@@ -757,7 +728,7 @@ const CASES = {
     tabsWrap.innerHTML = Object.keys(CASES).map((key) => {
       const cat = CASES[key];
       const isActive = key === currentCat ? ' is-active' : '';
-      return `<button type="button" class="cases-tab${isActive}" data-cat="${key}">${cat.label}<span class="cases-tab__count">${cat.items.length}</span></button>`;
+      return `<button type="button" class="cases-tab${isActive}" data-cat="${key}" aria-pressed="${key === currentCat}">${cat.label}<span class="cases-tab__count">${cat.items.length}</span></button>`;
     }).join('');
   }
 
@@ -770,7 +741,7 @@ const CASES = {
             <div class="case-card__brand">${c.brand}</div>
             <div class="case-card__model">${c.model}</div>
           </div>
-          <div class="case-card__badge">${c.visits}</div>
+
         </div>
         <div class="case-card__body">
           <div class="case-card__row">
@@ -782,23 +753,12 @@ const CASES = {
             <div class="case-card__row-text">${c.action}</div>
           </div>
         </div>
-        <div class="case-card__footer">
-          <div>
-            <div class="case-card__price-label">Итог</div>
-            <div class="case-card__price">${workPrice(c.work)} BYN</div>
-          </div>
-          <div class="case-card__meta">
-            <div class="case-card__meta-item">Работа: <span>${workPrice(c.work)} BYN</span></div>
-            <div class="case-card__meta-item">Запчасть: <span>по стоимости детали</span></div>
-          </div>
-        </div>
+        <div class="case-card__footer"><a href="/prices.html">Как формируется смета</a></div>
       </article>
     `;
   }
 
   // Рендер кейсов категории
-  const workPrice = (value) => value <= 3500 ? 35 : value <= 5000 ? 40 : 45;
-
   function renderCases() {
     const items = CASES[currentCat].items;
     const slice = items.slice(0, shown);
@@ -853,7 +813,7 @@ const CASES = {
 })();
 </script>
 
-<script src="/js/service-matrix.js?v=1"></script>
-<script src="js/script.js?v=16"></script>
+<script src="/js/service-matrix.js?v=2"></script>
+<script src="js/script.js?v=17"></script>
 </body>
 </html>

@@ -3985,6 +3985,10 @@ button:disabled {
     linear-gradient(180deg, rgba(10,10,10,.48), transparent 35%, transparent 64%, rgba(10,10,10,.88));
 }
 
+.service-hero-photo .page-hero__title em {
+  white-space: nowrap;
+}
+
 .service-editorial-media {
   overflow: hidden;
   width: min(100%, 768px);

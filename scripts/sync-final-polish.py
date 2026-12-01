@@ -83,8 +83,10 @@ def update(page):
     result = re.sub(r'<footer\b[^>]*>.*?</footer>', lambda _: footer(), source, count=1, flags=re.S)
     if "/css/polish.css" not in result:
         result = result.replace("</head>", '<link rel="stylesheet" href="/css/polish.css?v=1">\n</head>', 1)
-    result = re.sub(r'(js/script\.js|metrika\.js)(?:\?v=\d+)?', r'\1?v=16', result)
-    result = re.sub(r'(css/styles\.css)(?:\?v=\d+)?', r'\1?v=16', result)
+    result = re.sub(r'(js/script\.js)(?:\?v=\d+)?', r'\1?v=17', result)
+    result = re.sub(r'(js/service-matrix\.js)(?:\?v=\d+)?', r'\1?v=2', result)
+    result = re.sub(r'(metrika\.js)(?:\?v=\d+)?', r'\1?v=16', result)
+    result = re.sub(r'(css/styles\.css)(?:\?v=\d+)?', r'\1?v=17', result)
     if page.name == "index.html":
         result = re.sub(r'<section\b[^>]*\bid="calculator".*?</section>', lambda _: calculator(), result, count=1, flags=re.S)
         result = re.sub(r'\s*<div class="bento__price">по согласованию</div>', '', result)
