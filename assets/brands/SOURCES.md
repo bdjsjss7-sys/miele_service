@@ -1,0 +1,7 @@
+# Фирменные знаки производителей
+
+- Bosch, Gaggenau, Miele, Neff, Siemens — существующие в Clarverk до доработки. Исходный набор в коммите `b65ad42`.
+- Jura, Dyson, Philips, V-ZUG и iRobot — [Home Assistant Brands, закреплённая версия](https://github.com/home-assistant/brands/tree/2c4ef0122aa01609b6eb77953ca580cda1dd087b). Пути: `custom_integrations/jura/logo@2x.png`, `custom_integrations/dyson_local/logo@2x.png`, `core_brands/philips/logo@2x.png`, `custom_integrations/vzug/icon@2x.png`, `core_integrations/roomba/logo@2x.png`. Лишние поля удалены, пропорции и цвета сохранены, преобразовано в WebP без потерь. [Уведомление о товарных знаках](https://github.com/home-assistant/brands/blob/2c4ef0122aa01609b6eb77953ca580cda1dd087b/README.md#L238-L246).
+- Smeg — ранее используемый векторный знак производителя из [доступного репозитория активов](https://github.com/bdjsjss7-sys/kodera/blob/f389923/public/brands/oven-smeg.svg). Файл сохранён без преобразований.
+
+Знаки идентифицируют оборудование. Права на товарные знаки принадлежат правообладателям.

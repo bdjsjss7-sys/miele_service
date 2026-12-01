@@ -8,7 +8,7 @@
     bosch: { label: 'Bosch', url: '/bosch.html' }, siemens: { label: 'Siemens', url: '/siemens.html' },
     vzug: { label: 'V-ZUG' }, asko: { label: 'ASKO' }, jura: { label: 'Jura' },
     bora: { label: 'BORA' }, wolf: { label: 'Wolf' }, dyson: { label: 'Dyson' },
-    laurastar: { label: 'Laurastar' }, philips: { label: 'Philips' }
+    laurastar: { label: 'Laurastar' }, philips: { label: 'Philips' }, irobot: { label: 'iRobot' }
   };
 
   // A pair-specific path exists only when that service page is published. The category URL
@@ -53,7 +53,8 @@
     },
     vacuum: {
       label: 'Пылесосы', url: '/vacuum-cleaners.html', services: {
-        miele: '/miele-vacuum-cleaners.html', bosch: '/bosch-vacuum-cleaners.html', dyson: '/dyson-vacuum-cleaners.html'
+        // Existing vacuum-cleaners.html FAQ explicitly lists iRobot Roomba as a serviced line.
+        miele: '/miele-vacuum-cleaners.html', bosch: '/bosch-vacuum-cleaners.html', dyson: '/dyson-vacuum-cleaners.html', irobot: null
       }
     },
     ironing: {
@@ -75,14 +76,15 @@
     coffee: {
       delonghi: 'De’Longhi', philips: 'Philips', saeco: 'Saeco', krups: 'Krups', melitta: 'Melitta', nivona: 'Nivona'
     },
-    dish: { aeg: 'AEG', electrolux: 'Electrolux', gorenje: 'Gorenje', whirlpool: 'Whirlpool', haier: 'Haier', beko: 'Beko' },
-    wash: { asko: 'ASKO', aeg: 'AEG', electrolux: 'Electrolux', gorenje: 'Gorenje', samsung: 'Samsung', lg: 'LG', whirlpool: 'Whirlpool', haier: 'Haier', beko: 'Beko' },
-    dryer: { asko: 'ASKO', aeg: 'AEG', electrolux: 'Electrolux', samsung: 'Samsung', lg: 'LG', whirlpool: 'Whirlpool' },
-    oven: { kuppersbusch: 'Küppersbusch', dedietrich: 'De Dietrich', bertazzoni: 'Bertazzoni', fulgor: 'Fulgor Milano', gorenje: 'Gorenje', aeg: 'AEG', electrolux: 'Electrolux', hansa: 'Hansa', whirlpool: 'Whirlpool' },
-    induction: { siemens: 'Siemens', kuppersbusch: 'Küppersbusch', dedietrich: 'De Dietrich', bertazzoni: 'Bertazzoni', fulgor: 'Fulgor Milano', gorenje: 'Gorenje', aeg: 'AEG', electrolux: 'Electrolux' },
-    vacuum: { samsung: 'Samsung', lg: 'LG', philips: 'Philips' },
-    microwave: { samsung: 'Samsung', lg: 'LG', whirlpool: 'Whirlpool', panasonic: 'Panasonic', gorenje: 'Gorenje' },
-    hood: { franke: 'Franke', elica: 'Elica', faber: 'Faber', kuppersberg: 'Kuppersberg', korting: 'Korting', kaiser: 'Kaiser', hansa: 'Hansa' }
+    dish: { aeg: 'AEG', electrolux: 'Electrolux', gorenje: 'Gorenje', whirlpool: 'Whirlpool', haier: 'Haier', beko: 'Beko', hotpoint: 'Hotpoint-Ariston', hansa: 'Hansa', kuppersberg: 'Kuppersberg', korting: 'Korting' },
+    wash: { asko: 'ASKO', aeg: 'AEG', electrolux: 'Electrolux', gorenje: 'Gorenje', samsung: 'Samsung', lg: 'LG', whirlpool: 'Whirlpool', haier: 'Haier', beko: 'Beko', hotpoint: 'Hotpoint-Ariston', hansa: 'Hansa' },
+    dryer: { asko: 'ASKO', aeg: 'AEG', electrolux: 'Electrolux', samsung: 'Samsung', lg: 'LG', whirlpool: 'Whirlpool', gorenje: 'Gorenje', haier: 'Haier', beko: 'Beko', hotpoint: 'Hotpoint-Ariston' },
+    oven: { kuppersbusch: 'Küppersbusch', dedietrich: 'De Dietrich', bertazzoni: 'Bertazzoni', fulgor: 'Fulgor Milano', gorenje: 'Gorenje', aeg: 'AEG', electrolux: 'Electrolux', hansa: 'Hansa', whirlpool: 'Whirlpool', kuppersberg: 'Kuppersberg', korting: 'Korting', kaiser: 'Kaiser', beko: 'Beko', hotpoint: 'Hotpoint-Ariston' },
+    induction: { siemens: 'Siemens', kuppersbusch: 'Küppersbusch', dedietrich: 'De Dietrich', bertazzoni: 'Bertazzoni', fulgor: 'Fulgor Milano', gorenje: 'Gorenje', aeg: 'AEG', electrolux: 'Electrolux', hansa: 'Hansa', beko: 'Beko', kuppersberg: 'Kuppersberg', korting: 'Korting', kaiser: 'Kaiser', whirlpool: 'Whirlpool' },
+    vacuum: { samsung: 'Samsung', lg: 'LG', philips: 'Philips', roborock: 'Roborock', dreame: 'Dreame', xiaomi: 'Xiaomi', tefal: 'Tefal', rowenta: 'Rowenta', karcher: 'Kärcher', thomas: 'Thomas', electrolux: 'Electrolux' },
+    microwave: { samsung: 'Samsung', lg: 'LG', whirlpool: 'Whirlpool', panasonic: 'Panasonic', gorenje: 'Gorenje', sharp: 'Sharp', beko: 'Beko', hotpoint: 'Hotpoint-Ariston', haier: 'Haier' },
+    hood: { franke: 'Franke', elica: 'Elica', faber: 'Faber', kuppersberg: 'Kuppersberg', korting: 'Korting', kaiser: 'Kaiser', hansa: 'Hansa', beko: 'Beko', electrolux: 'Electrolux', gorenje: 'Gorenje', whirlpool: 'Whirlpool', hotpoint: 'Hotpoint-Ariston' },
+    ironing: { tefal: 'Tefal', rowenta: 'Rowenta', braun: 'Braun' }
   };
 
   const categories = Object.fromEntries(Object.entries(coverage).map(([id, category]) => [id, {
