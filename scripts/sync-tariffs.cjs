@@ -1,5 +1,6 @@
 /* Publish the tariff catalogue as static HTML and a browser data file. */
 const fs = require('node:fs');
+const syncPriceCopy = require('./sync-price-copy.cjs');
 const path = require('node:path');
 const vm = require('node:vm');
 const root = path.join(__dirname, '..');
@@ -121,5 +122,6 @@ ${table(id)}
   }
   if (name === 'faq.html') html = html.replace(/(<h2 class="section__title">Сколько стоит ремонт\?<\/h2><p>).*?(<a href="\/prices.html">)/, (_, start, end) => start + `Начальные тарифы по видам работ — ${format(minimum)}. ${escape(config.disclaimer)} ` + end);
   html = html.replace(/(js\/script\.js)(?:\?v=\d+)?/g, '$1?v=18').replace(/(js\/service-matrix\.js)(?:\?v=\d+)?/g, '$1?v=3').replace(/(css\/styles\.css)(?:\?v=\d+)?/g, '$1?v=18').replace(/(css\/polish\.css)(?:\?v=\d+)?/g, '$1?v=2');
+  html = syncPriceCopy(html, id, config, id ? summary[id].minimum : related ? Math.min(...[...related].map(key => summary[key].minimum)) : minimum);
   if (html !== read(name)) write(name, html);
 }
