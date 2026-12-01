@@ -88,7 +88,7 @@ writeFileSync(homeFile, home.replace(homeAnchor, () => homeBlock));
 
 const serviceFile = join(root, 'services.html');
 const servicePage = readFileSync(serviceFile, 'utf8');
-const serviceMarker = /<!-- start:service-brand-index -->[\s\S]*?<!-- end:service-brand-index -->|<!-- =+ БРЕНДЫ =+ -->[\s\S]*?(?=<!-- =+ ПОПУЛЯРНЫЕ)/;
+const serviceMarker = /<!-- start:service-brand-index -->[\s\S]*?<!-- end:service-brand-index -->\n*|<!-- =+ БРЕНДЫ =+ -->[\s\S]*?(?=<!-- =+ ПОПУЛЯРНЫЕ)/;
 const serviceBlock = `<!-- start:service-brand-index -->
 <section class="section section--alt"><div class="container">
 <h2 class="section__title">Ремонт по производителям</h2>

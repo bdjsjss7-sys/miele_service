@@ -26,7 +26,7 @@ function attachHero(html, source) {
 
 function updateVacuumCopy(html) {
   const business = JSON.parse(readFileSync(join(root, 'data/business.json'), 'utf8'));
-const tariffs = JSON.parse(readFileSync(join(root, "data/tariffs.json"), "utf8"));
+  const tariffs = JSON.parse(readFileSync(join(root, "data/tariffs.json"), "utf8"));
   const introduction = `<div class="content-text">
         <div class="section__label">О направлении</div>
         <h2 class="content-text__title">Ремонт пылесосов на дому в Гродно</h2>
