@@ -4009,3 +4009,9 @@ button:disabled {
 .brand-overview-services a:hover {text-decoration:underline}
 .brand-wordmark {font-size:17px;line-height:1.2}
 @media(max-width:520px){.brand-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.brand-overview-body{padding:8px 10px}.brand-overview-identity{min-height:64px}.service-matrix-brands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Brand marks: neutral light stage with consistent logo sizing; never recolor full-color assets. */
+.brand-overview-identity,.service-matrix-brands > * {background:#f2efe9;color:#202124;}
+.brand-overview-logo {max-width:100%;width:128px;height:42px;object-fit:contain;object-position:center;}
+.service-matrix-brands .brand-overview-logo {width:118px;height:38px;}
+.brand-overview-identity .brand-wordmark,.service-matrix-brands .brand-wordmark {color:#202124;font-weight:650;}

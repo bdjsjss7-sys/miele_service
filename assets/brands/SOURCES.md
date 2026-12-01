@@ -10,3 +10,5 @@
 ## Expanded logo assets
 - SVG: De’Longhi, Saeco, Krups, Melitta, Nivona, Gaggia, Polaris, Electrolux — reused from `bdjsjss7-sys/kodera`, `public/brands/`.
 - PNG: LG, Samsung, Xiaomi, Panasonic, eufy (`core_brands`); Ecovacs, Roborock, Whirlpool (`core_integrations`); Candy, Haier, Dreame Vacuum (`custom_integrations`) — Home Assistant Brands, commit `2c4ef0122aa01609b6eb77953ca580cda1dd087b`, `logo@2x.png`. Third-party assets; official provenance and visual appearance not independently verified for each.
+
+The eight monochrome SVGs reused from Codera use a dark foreground variant (#202124 instead of #f5f5f5/white) on the light logo stage; vector paths unchanged. Color marks left unchanged.
