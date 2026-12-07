@@ -14,6 +14,9 @@ function logo(brand, className = '') {
   return source ? `<img${className ? ` class="${className}"` : ''} src="${source}" alt="${esc(brands[brand].label)}" width="118" height="42" loading="lazy">` : '';
 }
 
+const preferred = ["delonghi","philips","saeco","bosch","samsung","lg","electrolux","indesit","beko","gorenje","polaris","xiaomi","dreame","roborock","krups","whirlpool","haier","candy","tefal","rowenta","siemens","aeg","hotpoint","hansa","panasonic","sharp"];
+const rank = id => preferred.includes(id) ? preferred.indexOf(id) : 100;
+const ordered = ids => [...ids].sort((a,b) => rank(a)-rank(b));
 const headings = {
   coffee: 'Ремонт кофемашин популярных марок', dish: 'Производители посудомоечных машин',
   wash: 'Ремонтируем стиральные машины разных производителей', dryer: 'Производители сушильных машин',
@@ -27,11 +30,11 @@ function identity(id) {
 
 for (const [id, category] of Object.entries(categories)) {
   const file = join(root, category.url.slice(1));
-  const html = readFileSync(file, 'utf8');
-  const relevant = category.brands.map(brand => {
+  const html = readFileSync(file, 'utf8').replace(/<section\b[^>]*>\s*<!-- brand-landing-links:[^>]*-->[\s\S]*?<\/section>/g, '');
+  const relevant = ordered(category.brands).map(brand => {
     const url = category.services[brand];
     const label = identity(brand);
-    return url && url !== category.url ? `<a href="${esc(url)}">${label}</a>` : `<a href="/#calculator" aria-label="${esc(brands[brand].label)} — уточнить ремонт по модели">${label}</a>`;
+    return `<a class="related-card kw-manufacturer-card" href="${url && url !== category.url ? esc(url) : '/#calculator'}"><div class="kw-manufacturer-identity">${label}<span>${esc(brands[brand].label)}</span></div><div class="related-card__link">${url && url !== category.url ? 'Подробнее о ремонте' : 'Уточнить ремонт по модели'} →</div></a>`;
   }).join('');
   const candidates = Object.values(pending[id] || {}).map(esc);
   const requests = candidates.length ? `
@@ -40,7 +43,7 @@ for (const [id, category] of Object.entries(categories)) {
   const content = `<!-- start:service-matrix -->
 <section class="section section--no-top" id="service-brands"><div class="container">
 <h2 class="section__title">${headings[id]}</h2>
-<div class="service-matrix-brands">${relevant}</div>${requests}
+<div class="related-grid">${relevant}</div>${requests}
 <p>Принимаем обращения по перечисленным маркам. Возможность ремонта конкретной модели и наличие деталей уточняем до начала работ. <a href="/#calculator">Подготовить обращение</a> · <a href="/repair-guides.html">Найти симптом</a></p>
 </div></section>
 <!-- end:service-matrix -->`;
@@ -50,7 +53,7 @@ for (const [id, category] of Object.entries(categories)) {
   writeFileSync(file, marker.test(html) ? html.replace(marker, () => content) : html.replace(anchor, content + '\n' + anchor));
 }
 
-const brandCards = Object.entries(brands).map(([id, brand]) => {
+const brandCards = Object.entries(brands).sort(([a],[b]) => rank(a)-rank(b)).map(([id, brand]) => {
   const services = Object.entries(categories).flatMap(([categoryId, category]) => {
     const service = getService(categoryId, id);
     return service.status === 'listed' ? [{ label: category.label, url: service.url, dedicated: service.url !== category.url }] : [];
