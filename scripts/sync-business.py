@@ -15,6 +15,8 @@ PRICE = "стоимость уточняется после диагностик
 ORIGIN = CONFIG["origin"]
 
 def terms(text):
+    if CONFIG["schedule"]:
+        text = text.replace("График уточняйте по телефону", HOURS)
     text = re.sub(r"Ежедневно,?\s*(?:с\s*)?0?8[:.]00\s*(?:до|[–—-])\s*22[:.]00", HOURS, text, flags=re.I)
     text = re.sub(r"(?:от\s*)?\d+(?:\s*[–—-]\s*\d+)?\s*BYN\b",
                   lambda match: match.group() if match.group().casefold() in START_PRICES else "по согласованию",

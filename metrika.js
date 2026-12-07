@@ -150,6 +150,20 @@
       });
     }
     onPreferenceChange();
+    if (consent !== 'allow' && consent !== 'deny') {
+      const notice = document.createElement('aside');
+      notice.className = 'analytics-notice';
+      notice.setAttribute('aria-label', 'Настройки аналитики');
+      notice.innerHTML = '<p>Разрешить аналитику посещений? Это помогает улучшать сайт. Выбор не влияет на доступ к услугам.</p><div class="analytics-notice__actions"><button type="button" data-choice="allow">Разрешить</button><button type="button" data-choice="deny">Отказаться</button><a href="/privacy.html">Подробнее</a></div>';
+      document.body.append(notice);
+      const refresh = onPreferenceChange;
+      onPreferenceChange = () => { refresh(); if (consent === 'allow' || consent === 'deny') notice.remove(); };
+      notice.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
+        const value = button.dataset.choice;
+        store('localStorage', preferenceKey, value);
+        updatePreference(value);
+      }));
+    }
   }
 
   window.addEventListener('storage', (event) => {
