@@ -52,6 +52,11 @@ errors=[]
 titles=defaultdict(list)
 descriptions=defaultdict(list)
 for p in sorted(ROOT.glob('*.html')):
+    raw = p.read_text()
+    if 'Здесь собраны страницы с особенностями диагностики конкретных производителей' in raw:
+        errors.append(f'{p.name}: obsolete manufacturer section')
+    if raw.count('id="service-brands"') > 1:
+        errors.append(f'{p.name}: duplicate manufacturer directory')
     page=Page()
     try: page.feed(p.read_text())
     except ValueError as e: errors.append(f'{p.name}: {e}')

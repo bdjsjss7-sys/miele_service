@@ -581,6 +581,12 @@
 
   function initConversionTracking() {
     document.addEventListener('click', event => {
+      const card = event.target.closest('[data-enquiry-brand]');
+      if (!card) return;
+      const field = document.querySelector('#contacts form textarea[name="message"]');
+      if (field && !field.value.trim()) field.value = 'Производитель: ' + card.dataset.enquiryBrand + '. Модель и неисправность: ';
+    });
+    document.addEventListener('click', event => {
       if (event.target.closest('a[href^="tel:"]')) metrikaGoal('phone_click');
     });
   }

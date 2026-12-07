@@ -30,18 +30,18 @@ function identity(id) {
 
 for (const [id, category] of Object.entries(categories)) {
   const file = join(root, category.url.slice(1));
-  const html = readFileSync(file, 'utf8').replace(/<section\b[^>]*>\s*<!-- brand-landing-links:[^>]*-->[\s\S]*?<\/section>/g, '');
+  const html = readFileSync(file, 'utf8').replace(/<section\b[^>]*>\s*<div class="container">\s*<div class="section__head">\s*<div class="section__label">По производителям<\/div>[\s\S]*?<\/section>/g, '').replace(/<section\b[^>]*>\s*<!-- brand-landing-links:[^>]*-->[\s\S]*?<\/section>/g, '');
   const relevant = ordered(category.brands).map(brand => {
     const url = category.services[brand];
-    const label = identity(brand);
-    return `<a class="related-card kw-manufacturer-card" href="${url && url !== category.url ? esc(url) : '/#calculator'}"><div class="kw-manufacturer-identity">${label}<span>${esc(brands[brand].label)}</span></div><div class="related-card__link">${url && url !== category.url ? 'Подробнее о ремонте' : 'Уточнить ремонт по модели'} →</div></a>`;
+    const label = logo(brand);
+    return `<a class="related-card kw-manufacturer-card" href="${url && url !== category.url ? esc(url) : '#contacts'}"${url && url !== category.url ? '' : ` data-enquiry-brand="${esc(brands[brand].label)}"`}><div class="kw-manufacturer-identity">${label}<span>${esc(brands[brand].label)}</span></div><div class="related-card__link">${url && url !== category.url ? 'Подробнее о ремонте' : 'Уточнить ремонт по модели'} →</div></a>`;
   }).join('');
   const candidates = Object.values(pending[id] || {}).map(esc);
   const requests = candidates.length ? `
 <details class="service-matrix-pending"><summary>Марки, по которым нужно уточнить обслуживание (${candidates.length})</summary>
 <p>${candidates.join(', ')}.</p><p>Назовите модель и опишите неисправность, чтобы уточнить возможность ремонта.</p></details>` : '';
   const content = `<!-- start:service-matrix -->
-<section class="section section--no-top" id="service-brands"><div class="container">
+<section class="section section--alt kw-manufacturer-directory" id="service-brands"><div class="container">
 <h2 class="section__title">${headings[id]}</h2>
 <div class="related-grid">${relevant}</div>${requests}
 <p>Принимаем обращения по перечисленным маркам. Возможность ремонта конкретной модели и наличие деталей уточняем до начала работ. <a href="/#calculator">Подготовить обращение</a> · <a href="/repair-guides.html">Найти симптом</a></p>
